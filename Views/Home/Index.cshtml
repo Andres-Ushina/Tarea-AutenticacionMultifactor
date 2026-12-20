@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="py-4">
+    <div class="mb-4">
+        <h1 class="display-5">Sistema Northwind</h1>
+        <p class="lead">Administra el catálogo y consulta la información de clientes y pedidos.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <section class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title">Productos</h2>
+                    <p class="card-text">Consulta y administra los productos del catálogo.</p>
+                    <a class="btn btn-primary" asp-controller="Products" asp-action="Index">Ver productos</a>
+                </div>
+            </section>
+        </div>
+        <div class="col-md-4">
+            <section class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title">Clientes</h2>
+                    <p class="card-text">Consulta los clientes registrados.</p>
+                    <a class="btn btn-primary" asp-controller="Customers" asp-action="Index">Ver clientes</a>
+                </div>
+            </section>
+        </div>
+        <div class="col-md-4">
+            <section class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title">Pedidos</h2>
+                    <p class="card-text">Consulta los pedidos y su información relacionada.</p>
+                    <a class="btn btn-primary" asp-controller="Orders" asp-action="Index">Ver pedidos</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

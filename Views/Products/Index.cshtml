@@ -1,0 +1,60 @@
+@model IEnumerable<NorthwindWeb.Models.Product>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<h2>Ejercicio 50: Producto y cliente con mayores ventas</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cliente</th>
+            <th>Unidades adquiridas por el cliente</th>
+            <th>Total de unidades vendidas del producto</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in ViewBag.Reporte)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.CustomerCompany</td>
+                <td>@item.UnitsAcquired</td>
+                <td>@item.ProductTotalUnits</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@foreach (var item in ViewBag.Reporte)
+{
+    <p><strong>Criterio utilizado:</strong> @item.Explanation</p>
+}
+
+<h2>Productos</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Proveedor</th>
+            <th>Precio</th>
+            <th>Unidades en stock</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.Category?.CategoryName</td>
+                <td>@item.Supplier?.CompanyName</td>
+                <td>@item.UnitPrice</td>
+                <td>@item.UnitsInStock</td>
+            </tr>
+        }
+    </tbody>
+</table>
